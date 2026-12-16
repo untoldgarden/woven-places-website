@@ -1,0 +1,68 @@
+.bg-video {
+  position: fixed;
+  inset: 0;
+  /* lvh: the large viewport, so the video does not jump when mobile browser bars hide. */
+  height: 100vh;
+  height: 100lvh;
+  overflow: hidden;
+  background: #1a1a1a;
+  z-index: 0;
+}
+
+.bg-video__poster,
+.bg-video__frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.bg-video__poster {
+  object-fit: cover;
+}
+
+.bg-video__frame {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.bg-video__frame--visible {
+  opacity: 1;
+}
+
+/* Scale the 16:9 iframe so it always covers the viewport, like object-fit: cover. */
+.bg-video__frame iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100vw, 177.78vh);
+  height: max(100vh, 56.25vw);
+  width: max(100vw, 177.78lvh);
+  height: max(100lvh, 56.25vw);
+  max-width: none;
+  transform: translate(-50%, -50%);
+  border: 0;
+  pointer-events: none;
+}
+
+/* On landscape screens, anchor the film to its lower left corner so its own
+   captions ("Pastelae, Berget, 2023 at …") are never cropped. Portrait screens
+   keep it centred on the action. */
+@media (min-aspect-ratio: 1/1) {
+  .bg-video__poster {
+    object-position: left bottom;
+  }
+
+  .bg-video__frame iframe {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bg-video__frame {
+    transition: none;
+  }
+}

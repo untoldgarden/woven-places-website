@@ -1,0 +1,26 @@
+{
+  "skipToContent": { "sv": "Hoppa till innehållet", "en": "Skip to content" },
+  "menu": { "sv": "Meny", "en": "Menu" },
+  "close": { "sv": "Stäng", "en": "Close" },
+  "mainNav": { "sv": "Huvudmeny", "en": "Main navigation" },
+  "homeLink": { "sv": "Vävda rum, till startsidan", "en": "Vävda rum, go to the start page" },
+  "switchLanguage": { "sv": "English", "en": "Svenska" },
+  "switchLanguageLabel": { "sv": "Switch to English", "en": "Byt till svenska" },
+  "dates": { "sv": "20/5 – 30/9 2023", "en": "20/5 – 30/9 2023" },
+  "watchFilm": { "sv": "Se filmen", "en": "Watch the film" },
+  "pauseVideo": { "sv": "Pausa video", "en": "Pause video" },
+  "playVideo": { "sv": "Spela video", "en": "Play video" },
+  "film": { "sv": "Film", "en": "Film" },
+  "readMore": { "sv": "Läs mer", "en": "Read more" },
+  "allArtists": { "sv": "Alla konstnärer", "en": "All artists" },
+  "previous": { "sv": "Föregående", "en": "Previous" },
+  "next": { "sv": "Nästa", "en": "Next" },
+  "downloadApp": { "sv": "Ladda ner appen", "en": "Download the app" },
+  "follow": { "sv": "Följ", "en": "Follow" },
+  "partners": { "sv": "Partners", "en": "Partners" },
+  "credit": {
+    "sv": "Projektet Vävda rum är initierat av Riksförbundet Sveriges Konstföreningar i samarbete med Untold Garden, och finansieras av Postkodstiftelsen.",
+    "en": "Vävda rum is initiated by Riksförbundet Sveriges Konstföreningar in collaboration with Untold Garden, and funded by Postkodstiftelsen."
+  },
+  "appRouting": { "sv": "App routing in progress...", "en": "App routing in progress..." }
+}

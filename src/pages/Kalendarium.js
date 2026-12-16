@@ -1,20 +1,20 @@
-import React, { useContext } from 'react';
-import { LanguageContext } from '../contexts/LanguageContext';
-import ReactMarkdown from 'react-markdown';
+import React from 'react';
+import { useT } from '../contexts/LanguageContext';
+import Markdown from '../components/Markdown';
+import usePageTitle from '../components/usePageTitle';
 import data from '../data/calendar.json';
 
 const Kalendarium = () => {
-  const { language } = useContext(LanguageContext);
+  const t = useT();
+  usePageTitle(t(data.title));
 
   return (
-    <div className="container">
-      <div className="content-section">
-        <div className="title">
-          <ReactMarkdown>{data.title[language]}</ReactMarkdown>
-        </div>
-        <div className="text-container">
-          <ReactMarkdown>{data.about[language]}</ReactMarkdown>
-        </div>
+    <div className="page wrap">
+      <h1 className="page-title">
+        <Markdown inline>{t(data.title)}</Markdown>
+      </h1>
+      <div className="lead" style={{ marginTop: 28 }}>
+        <Markdown>{t(data.about)}</Markdown>
       </div>
     </div>
   );

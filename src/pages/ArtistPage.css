@@ -1,0 +1,157 @@
+.artist__header {
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+.artist__crumb {
+  margin-bottom: 20px;
+}
+
+.artist__crumb a {
+  text-decoration: none;
+}
+
+.artist__crumb a:hover {
+  text-decoration: underline;
+}
+
+.work-caption--page {
+  font-size: 1rem;
+}
+
+.work-caption--page .work-caption__artist {
+  max-width: 14em;
+  font-size: clamp(2.25rem, 5.2vw, 4.75rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.work-caption--page .work-caption__note {
+  max-width: 34em;
+  margin-top: 12px;
+  font-family: var(--sans);
+  font-size: clamp(1rem, 1.4vw, 1.25rem);
+  line-height: 1.4;
+}
+
+.work-caption--page .work-caption__work {
+  max-width: 22em;
+  margin-top: 10px;
+  text-wrap: balance;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+  line-height: 1.1;
+}
+
+.work-caption--page .work-caption__work em {
+  font-style: italic;
+}
+
+.work-caption--page .work-caption__year {
+  font-family: var(--sans);
+  font-size: 0.55em;
+  letter-spacing: 0;
+}
+
+/* Artwork images keep their own proportions (several are square or upright). */
+.artist__figure img {
+  width: auto;
+  max-width: 100%;
+  max-height: 86vh;
+  max-height: 86svh;
+  background: #f2f2f2;
+}
+
+.artist__figure--secondary {
+  margin-top: var(--section-space);
+}
+
+.artist__body {
+  row-gap: 40px;
+  padding-top: clamp(48px, 6vw, 96px);
+}
+
+.artist__prose {
+  margin-top: 1.6em;
+}
+
+.artist__links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.artist__links li + li {
+  margin-top: 10px;
+}
+
+@media (min-width: 900px) {
+  .artist__text {
+    grid-column: 1 / span 8;
+  }
+
+  .artist__links {
+    grid-column: 10 / span 3;
+    padding-top: 0.6em;
+  }
+}
+
+/* Previous / all / next */
+.artist__pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px var(--column-gap);
+  align-items: end;
+  margin-top: var(--section-space);
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+
+.artist__pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-decoration: none;
+}
+
+.artist__pager-link--next {
+  text-align: right;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.artist__pager-name {
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(1.125rem, 1.8vw, 1.5rem);
+  line-height: 1.2;
+}
+
+.artist__pager-link:hover .artist__pager-name {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+.artist__pager-all {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+@media (min-width: 700px) {
+  .artist__pager {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .artist__pager-all {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: end;
+  }
+
+  .artist__pager-link--next {
+    grid-column: 3;
+  }
+}

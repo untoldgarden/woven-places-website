@@ -1,0 +1,238 @@
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 1px 0 var(--rule);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, color 0.3s ease;
+}
+
+@supports (backdrop-filter: blur(12px)) {
+  .site-header {
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+}
+
+/* Over the video: no surface, only a soft shade behind the header so the
+   white wordmark and links stay legible on bright frames. */
+.site-header--overlay {
+  color: #fff;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--header-height) * 1.9);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.site-header--overlay::before {
+  opacity: 1;
+}
+
+.site-header__bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: var(--header-height);
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Wordmark: the black and the white version are stacked and cross-faded. */
+.site-header__wordmark {
+  position: relative;
+  display: block;
+  flex: none;
+  height: 24px;
+  aspect-ratio: 2835 / 687;
+}
+
+@media (min-width: 900px) {
+  .site-header__wordmark {
+    height: 28px;
+  }
+}
+
+.wordmark {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.3s ease;
+}
+
+.wordmark--light,
+.site-header--overlay .wordmark--dark {
+  opacity: 0;
+}
+
+.site-header--overlay .wordmark--light {
+  opacity: 1;
+}
+
+/* Desktop navigation */
+.site-header__nav ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.6vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-header__nav li {
+  display: flex;
+}
+
+.site-header__nav a,
+.site-header__lang {
+  display: inline-block;
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-decoration: none;
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  text-underline-offset: 0.35em;
+}
+
+.site-header__nav a:hover,
+.site-header__nav a.active,
+.site-header__lang:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.site-header__nav a.active {
+  text-decoration-thickness: 2px;
+}
+
+.site-header--overlay .site-header__nav a,
+.site-header--overlay .site-header__lang,
+.site-header--overlay .site-header__menu-button {
+  text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
+}
+
+.site-header--overlay .site-header__wordmark {
+  filter: drop-shadow(0 1px 10px rgba(0, 0, 0, 0.3));
+}
+
+.site-header--overlay :focus-visible {
+  outline-color: #fff;
+}
+
+.site-header__menu-button {
+  display: none;
+  font-family: var(--sans);
+  font-size: 1rem;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* Mobile menu */
+.site-menu {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 32px var(--gutter) 40px;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-y: auto;
+}
+
+.site-menu[hidden] {
+  display: none;
+}
+
+.site-menu ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-menu li + li {
+  margin-top: 4px;
+}
+
+.site-menu a {
+  display: inline-block;
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: clamp(2rem, 9vw, 3rem);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.site-menu a.active {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+}
+
+.site-menu .site-header__lang {
+  align-self: flex-start;
+  font-size: 1.125rem;
+  padding: 8px 0;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+/* No backdrop-filter while the menu is open: it would make the header the
+   containing block of the fixed menu panel and collapse it. */
+.site-header--menu-open {
+  background: var(--paper);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+@media (max-width: 759px) {
+  .site-header__nav {
+    display: none;
+  }
+
+  .site-header__menu-button {
+    display: block;
+  }
+}
+
+@media (min-width: 760px) {
+  .site-menu {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .wordmark {
+    transition: none;
+  }
+}
