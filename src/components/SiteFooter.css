@@ -1,0 +1,90 @@
+.site-footer {
+  position: relative;
+  z-index: 1;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+}
+
+.site-footer__inner {
+  row-gap: 48px;
+  padding-top: clamp(56px, 7vw, 96px);
+  padding-bottom: clamp(40px, 5vw, 64px);
+}
+
+.site-footer__wordmark {
+  width: 168px;
+  height: auto;
+  margin-bottom: 24px;
+}
+
+.site-footer__credit {
+  max-width: 26em;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.site-footer__col .label {
+  margin-bottom: 14px;
+  font-weight: 400;
+}
+
+.site-footer__social {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.9;
+}
+
+.site-footer__social a {
+  text-decoration: none;
+}
+
+.site-footer__social a:hover {
+  text-decoration: underline;
+}
+
+.site-footer__partners {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px 48px;
+  padding-top: 40px;
+  border-top: 1px solid var(--rule);
+}
+
+.site-footer__partners a {
+  display: block;
+}
+
+.site-footer__logo--rsk {
+  height: 30px;
+  width: auto;
+}
+
+.site-footer__logo--postkod {
+  height: 40px;
+  width: auto;
+}
+
+@media (min-width: 700px) {
+  .site-footer__about {
+    grid-column: 1 / span 12;
+  }
+
+  .site-footer__col {
+    grid-column: span 6;
+  }
+}
+
+@media (min-width: 1000px) {
+  .site-footer__about {
+    grid-column: 1 / span 6;
+  }
+
+  .site-footer__col {
+    grid-column: 10 / span 3;
+  }
+}

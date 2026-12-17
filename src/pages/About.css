@@ -1,0 +1,33 @@
+.about__header {
+  margin-bottom: clamp(40px, 5vw, 72px);
+}
+
+.about__prose {
+  margin-top: 1.6em;
+}
+
+.about__section {
+  row-gap: 24px;
+  margin-top: var(--section-space);
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+
+.about__image {
+  width: 100%;
+  margin-bottom: 32px;
+}
+
+@media (min-width: 900px) {
+  .about__intro-text {
+    grid-column: 1 / span 8;
+  }
+
+  .about__section-title {
+    grid-column: 1 / span 4;
+  }
+
+  .about__section-body {
+    grid-column: 5 / span 8;
+  }
+}

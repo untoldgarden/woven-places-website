@@ -1,0 +1,19 @@
+.app-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-badges a {
+  display: block;
+  border-radius: 8px;
+}
+
+.app-badges img {
+  display: block;
+  height: 40px;
+  width: auto;
+}

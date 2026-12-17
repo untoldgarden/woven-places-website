@@ -1,23 +1,27 @@
 import React, { useEffect } from 'react';
 import { isIOS, isAndroid, isDesktop } from 'react-device-detect';
+import { useContent } from '../contexts/LanguageContext';
+import AppBadges, { GOOGLE_PLAY_URL } from '../components/AppBadges';
 
+// /app sends phones straight to the right app store.
 const AppRouting = () => {
+  const { ui } = useContent();
+
   useEffect(() => {
     if (isIOS) {
       window.location.href = 'https://apps.apple.com/se/app/v%C3%A4vda-rum/id1633434387';
     } else if (isAndroid) {
-      window.location.href = 'https://play.google.com/store/apps/details?id=com.untoldgarden.wovenplaces&hl=en&gl=US';
+      window.location.href = GOOGLE_PLAY_URL;
     } else if (isDesktop) {
       window.location.href = 'https://www.vavdarum.se';
     }
   }, []);
 
   return (
-    <div>
-      <div className="title">
-        <h1>App routing in progress...</h1><br></br>
-      </div>
-      <div className="text-container">
+    <div className="page wrap">
+      <h1 className="page-title">{ui.appRouting}</h1>
+      <div style={{ marginTop: 32 }}>
+        <AppBadges />
       </div>
     </div>
   );

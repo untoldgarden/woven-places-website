@@ -1,13 +1,12 @@
 import React from 'react';
+import usePageTitle from '../components/usePageTitle';
 
 const Workshops = () => {
+  usePageTitle('Workshops');
+
   return (
-    <div>
-      <div className="title">
-        <h1>Workshops</h1><br></br>
-      </div>
-      <div className="text-container">
-      </div>
+    <div className="page wrap">
+      <h1 className="page-title">Workshops</h1>
     </div>
   );
 };
