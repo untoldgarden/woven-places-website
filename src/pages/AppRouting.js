@@ -1,12 +1,11 @@
 import React, { useEffect } from 'react';
 import { isIOS, isAndroid, isDesktop } from 'react-device-detect';
-import { useT } from '../contexts/LanguageContext';
+import { useContent } from '../contexts/LanguageContext';
 import AppBadges, { GOOGLE_PLAY_URL } from '../components/AppBadges';
-import ui from '../data/ui.json';
 
 // /app sends phones straight to the right app store.
 const AppRouting = () => {
-  const t = useT();
+  const { ui } = useContent();
 
   useEffect(() => {
     if (isIOS) {
@@ -20,7 +19,7 @@ const AppRouting = () => {
 
   return (
     <div className="page wrap">
-      <h1 className="page-title">{t(ui.appRouting)}</h1>
+      <h1 className="page-title">{ui.appRouting}</h1>
       <div style={{ marginTop: 32 }}>
         <AppBadges />
       </div>

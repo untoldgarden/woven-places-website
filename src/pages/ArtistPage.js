@@ -1,12 +1,10 @@
 import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { useT } from '../contexts/LanguageContext';
+import { useContent } from '../contexts/LanguageContext';
 import Markdown from '../components/Markdown';
 import WorkCaption from '../components/WorkCaption';
 import usePageTitle from '../components/usePageTitle';
-import { artworks, findArtwork, plainTitle } from '../data/artworks';
-import nav from '../data/navigation.json';
-import ui from '../data/ui.json';
+import { artworks, findArtwork, plainTitle, workTexts } from '../data/artworks';
 import './ArtistPage.css';
 
 // "Åsa Cederqvist, *Giga-annum*, 2023" → "Åsa Cederqvist"
@@ -20,9 +18,11 @@ const Figure = ({ image, alt, className = '' }) => (
 
 const ArtistPage = () => {
   const { slug } = useParams();
-  const t = useT();
+  const c = useContent();
+  const { ui } = c;
   const work = findArtwork(slug);
-  const title = work ? plainTitle(t(work.page.title)) : '';
+  const texts = work ? workTexts(c, work) : null;
+  const title = texts ? plainTitle(texts.title) : '';
   usePageTitle(title);
 
   if (!work) return <Navigate to="/konstnarer" replace />;
@@ -31,16 +31,16 @@ const ArtistPage = () => {
   const previous = artworks[(index - 1 + artworks.length) % artworks.length];
   const next = artworks[(index + 1) % artworks.length];
 
-  const [lead, ...paragraphs] = t(work.page.text).split(/\n\s*\n/);
+  const [lead, ...paragraphs] = (texts.body || '').split(/\n\s*\n/);
   const mainImage = work.artwork || work.card;
 
   return (
     <article className="page artist">
       <header className="wrap artist__header">
         <p className="label artist__crumb">
-          <Link to="/konstnarer">{t(nav.artists)}</Link>
+          <Link to="/konstnarer">{ui.nav.artists}</Link>
         </p>
-        <WorkCaption title={t(work.page.title)} as="h1" className="work-caption--page" />
+        <WorkCaption title={texts.title} as="h1" className="work-caption--page" />
       </header>
 
       <Figure image={mainImage} alt={title} />
@@ -56,12 +56,12 @@ const ArtistPage = () => {
             </div>
           )}
         </div>
-        {work.page.links.length > 0 && (
+        {texts.links.length > 0 && (
           <ul className="artist__links">
-            {work.page.links.map((link) => (
+            {texts.links.map((link) => (
               <li key={link.url}>
-                <a href={link.url.trim()} target="_blank" rel="noopener noreferrer" className="arrow-link">
-                  {t(link.text)}
+                <a href={String(link.url).trim()} target="_blank" rel="noopener noreferrer" className="arrow-link">
+                  {link.text}
                   <span aria-hidden="true"> ↗</span>
                 </a>
               </li>
@@ -71,20 +71,20 @@ const ArtistPage = () => {
       </div>
 
       {work.artwork && (
-        <Figure image={work.card} alt={plainTitle(t(work.list.title))} className="artist__figure--secondary" />
+        <Figure image={work.card} alt={plainTitle(texts.listTitle)} className="artist__figure--secondary" />
       )}
 
-      <nav className="wrap artist__pager" aria-label={t(nav.artists)}>
+      <nav className="wrap artist__pager" aria-label={ui.nav.artists}>
         <Link to={`/konstnarer/${previous.slug}`} className="artist__pager-link" rel="prev">
-          <span className="label">← {t(ui.previous)}</span>
-          <span className="artist__pager-name">{plainTitle(splitArtist(t(previous.list.title)))}</span>
+          <span className="label">← {ui.previous}</span>
+          <span className="artist__pager-name">{plainTitle(splitArtist(workTexts(c, previous).listTitle))}</span>
         </Link>
         <Link to="/konstnarer" className="arrow-link artist__pager-all">
-          {t(ui.allArtists)}
+          {ui.allArtists}
         </Link>
         <Link to={`/konstnarer/${next.slug}`} className="artist__pager-link artist__pager-link--next" rel="next">
-          <span className="label">{t(ui.next)} →</span>
-          <span className="artist__pager-name">{plainTitle(splitArtist(t(next.list.title)))}</span>
+          <span className="label">{ui.next} →</span>
+          <span className="artist__pager-name">{plainTitle(splitArtist(workTexts(c, next).listTitle))}</span>
         </Link>
       </nav>
     </article>

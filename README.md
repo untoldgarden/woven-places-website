@@ -4,7 +4,7 @@ Home page for the Vävda rum (Woven Places) exhibition, which featured 10 virtua
 
 ```sh
 npm install
-npm start            # dev server on http://localhost:3000
+npm start            # dev server on http://localhost:3000, rebuilds texts as you edit them
 npm run build        # production build in build/
 npx serve -s build   # preview the production build
 ```
@@ -15,14 +15,11 @@ Add `?lang=en` (or `?lang=sv`) to any URL to open it in that language. Without i
 
 ## Where things are
 
-- **Texts** – `src/data/*.json`, every string as `{ "sv": …, "en": … }`, written in Markdown.
-  - `home.json`, `about.json`, `faq.json`, `hosts.json` – one file per page.
-  - `artists.json` – the short texts and images in the artist lists.
-  - `<artist>.json` – the full text and links on each artist's own page.
-  - `ui.json` – small interface texts (buttons, labels, footer credit).
-- **Artworks** – `src/data/artworks.js` ties each artist to its URL (`/konstnarer/<slug>`), text files and images.
+- **Texts** – `content/sv/` and `content/en/`, one Markdown file per page or artist. See [`content/README.md`](content/README.md). `scripts/content.js` turns them into `src/content.json` (not committed) before every start, build and test, and `npm start` rebuilds it as you edit.
+- **Hosts list** – `src/data/hosts.json` (names, places, events).
+- **Artworks** – `src/data/artworks.js` ties each artist to its URL (`/konstnarer/<slug>`) and images.
 - **Pages** – `src/pages/`, one component (and CSS file) per page. All artist pages use `ArtistPage.js`.
-- **Shared parts** – `src/components/` (header, footer, background video, app store badges).
+- **Shared parts** – `src/components/` (header, footer, background video).
 - **Styles** – `src/index.css` holds the colours, fonts, type sizes and grid; each component has its own CSS next to it.
 - **Fonts** – area-normal and swear-display come from Adobe Fonts (kit `pvd0eto`, linked in `public/index.html`); Charter is self-hosted in `src/fonts/`.
 

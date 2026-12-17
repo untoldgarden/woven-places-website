@@ -68,38 +68,27 @@
   text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35);
 }
 
-.hero__controls {
-  position: relative;
-  display: flex;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding-bottom: clamp(20px, 4vh, 40px);
-}
-
-.hero__control {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4em;
+/* Plain text in the bottom right corner, no pill. */
+.hero__pause {
+  position: absolute;
+  right: clamp(16px, 2vw, 28px);
+  bottom: clamp(12px, 2vh, 24px);
+  z-index: 1;
   min-height: 44px;
-  padding: 0 18px;
+  padding: 0 4px;
   font-family: var(--sans);
   font-size: 0.9375rem;
   line-height: 1;
   color: #fff;
-  text-decoration: none;
-  background: rgba(17, 17, 17, 0.62);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 999px;
+  background: none;
+  border: 0;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
   cursor: pointer;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.hero__control:hover {
-  background: #fff;
-  color: var(--ink);
+.hero__pause:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .hero :focus-visible {
@@ -145,11 +134,6 @@
     position: sticky;
     top: calc(var(--header-height) + 32px);
     padding-top: 0.5em;
-  }
-
-  .intro__aside .app-badges {
-    flex-direction: column;
-    align-items: flex-start;
   }
 }
 

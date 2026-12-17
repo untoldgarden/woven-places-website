@@ -1,7 +1,5 @@
 import React from 'react';
-import { useT } from '../contexts/LanguageContext';
-import AppBadges from './AppBadges';
-import ui from '../data/ui.json';
+import { useContent } from '../contexts/LanguageContext';
 import './SiteFooter.css';
 
 const SOCIAL = [
@@ -11,7 +9,7 @@ const SOCIAL = [
 ];
 
 const SiteFooter = () => {
-  const t = useT();
+  const { ui } = useContent();
 
   return (
     <footer className="site-footer">
@@ -25,16 +23,11 @@ const SiteFooter = () => {
             height="687"
             loading="lazy"
           />
-          <p className="site-footer__credit">{t(ui.credit)}</p>
+          <p className="site-footer__credit">{ui.credit}</p>
         </div>
 
         <div className="site-footer__col">
-          <h2 className="label">{t(ui.downloadApp)}</h2>
-          <AppBadges />
-        </div>
-
-        <div className="site-footer__col">
-          <h2 className="label">{t(ui.follow)}</h2>
+          <h2 className="label">{ui.follow}</h2>
           <ul className="site-footer__social">
             {SOCIAL.map((link) => (
               <li key={link.url}>
@@ -47,7 +40,7 @@ const SiteFooter = () => {
         </div>
 
         <div className="site-footer__partners">
-          <h2 className="visually-hidden">{t(ui.partners)}</h2>
+          <h2 className="visually-hidden">{ui.partners}</h2>
           <a href="https://www.sverigeskonstforeningar.nu/" target="_blank" rel="noopener noreferrer">
             <img
               className="site-footer__logo site-footer__logo--rsk"

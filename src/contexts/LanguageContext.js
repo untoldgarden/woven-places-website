@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import content from '../content.json';
 
 const SUPPORTED = ['sv', 'en'];
 const STORAGE_KEY = 'vavdarum-language';
@@ -50,4 +51,11 @@ export const LanguageProvider = ({ children }) => {
 export const useT = () => {
   const { language } = useContext(LanguageContext);
   return useCallback((entry) => (entry && (entry[language] ?? entry.sv)) || '', [language]);
+};
+
+// All texts in the current language, built from content/<language>/*.md
+// by scripts/content.js. Missing texts already fall back to Swedish there.
+export const useContent = () => {
+  const { language } = useContext(LanguageContext);
+  return content[language] || content.sv;
 };

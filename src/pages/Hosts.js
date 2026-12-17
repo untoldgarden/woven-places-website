@@ -1,10 +1,8 @@
 import React, { useContext } from 'react';
-import { LanguageContext, useT } from '../contexts/LanguageContext';
+import { LanguageContext, useContent, useT } from '../contexts/LanguageContext';
 import Markdown from '../components/Markdown';
-import AppBadges from '../components/AppBadges';
 import usePageTitle from '../components/usePageTitle';
 import data from '../data/hosts.json';
-import nav from '../data/navigation.json';
 import './Hosts.css';
 
 const MAP_URL = 'https://www.google.com/maps/d/u/0/embed?mid=1oVypZQL6qjo8jc1i4V_PQgM2Eg55M4Q&ehbc=2E312F';
@@ -27,31 +25,31 @@ const formatTime = (value, language, separator) => {
 const Hosts = () => {
   const t = useT();
   const { language } = useContext(LanguageContext);
-  usePageTitle(t(nav.hosts));
+  const { hosts: texts, ui } = useContent();
+  usePageTitle(ui.nav.hosts);
 
   return (
     <div className="page hosts">
       <header className="wrap grid hosts__header">
         <h1 className="page-title hosts__title">
-          <Markdown inline>{t(data.hostsTitle)}</Markdown>
+          <Markdown inline>{texts.title}</Markdown>
         </h1>
         <div className="hosts__intro">
           <div className="lead">
-            <Markdown>{t(data.hostsText)}</Markdown>
+            <Markdown>{texts.body}</Markdown>
           </div>
-          <AppBadges className="hosts__badges" />
         </div>
       </header>
 
       <div className="wrap">
         <div className="hosts__map">
-          <iframe src={MAP_URL} title={t(data.hostsTitle)} loading="lazy" />
+          <iframe src={MAP_URL} title={texts.title} loading="lazy" />
         </div>
       </div>
 
       <section className="wrap hosts__list-section" aria-labelledby="hosts-list-title">
         <h2 id="hosts-list-title" className="section-title hosts__list-title">
-          <Markdown inline>{t(data.hostsListTitle)}</Markdown>
+          <Markdown inline>{texts.list_title}</Markdown>
         </h2>
         <ul className="hosts__list">
           {data.hosts.map((host) => {
@@ -71,14 +69,14 @@ const Hosts = () => {
                 </p>
                 {host.events && host.events.length > 0 && (
                   <div className="host__events">
-                    <p className="host__events-title">{t(data.hostEvenListTitle)}</p>
+                    <p className="host__events-title">{texts.events_title}</p>
                     <ul>
                       {host.events.map((event, index) => (
                         <li key={index}>
                           {t(event.name) && <span className="host__event-name">{t(event.name).trim()}</span>}
                           {t(event.time) && (
                             <span className="host__event-time">
-                              {formatTime(t(event.time), language, t(data.timeSeparator))}
+                              {formatTime(t(event.time), language, ui.timeSeparator)}
                             </span>
                           )}
                           {t(event.url) && <span className="host__event-place">{t(event.url).trim()}</span>}

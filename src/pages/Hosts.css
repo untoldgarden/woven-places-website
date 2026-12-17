@@ -3,10 +3,6 @@
   margin-bottom: clamp(48px, 6vw, 96px);
 }
 
-.hosts__badges {
-  margin-top: 28px;
-}
-
 @media (min-width: 1000px) {
   .hosts__title {
     grid-column: 1 / span 6;

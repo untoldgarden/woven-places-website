@@ -1,8 +1,6 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { LanguageContext, useT } from '../contexts/LanguageContext';
-import nav from '../data/navigation.json';
-import ui from '../data/ui.json';
+import { LanguageContext, useContent } from '../contexts/LanguageContext';
 import './SiteHeader.css';
 
 // Pages with a full-screen video (the start page) switch the header to its
@@ -10,14 +8,14 @@ import './SiteHeader.css';
 export const HeaderOverlayContext = createContext({ overlay: false, setOverlay: () => {} });
 
 const LINKS = [
-  { to: '/konstnarer', label: nav.artists },
-  { to: '/vardar', label: nav.hosts },
-  { to: '/om', label: nav.about },
-  { to: '/faq', label: nav.faq },
+  { to: '/konstnarer', label: 'artists' },
+  { to: '/vardar', label: 'hosts' },
+  { to: '/om', label: 'about' },
+  { to: '/faq', label: 'faq' },
 ];
 
 const SiteHeader = () => {
-  const t = useT();
+  const { ui } = useContent();
   const { language, setLanguage } = useContext(LanguageContext);
   const { overlay } = useContext(HeaderOverlayContext);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -52,9 +50,9 @@ const SiteHeader = () => {
       className="site-header__lang"
       onClick={toggleLanguage}
       lang={language === 'en' ? 'sv' : 'en'}
-      aria-label={t(ui.switchLanguageLabel)}
+      aria-label={ui.switchLanguageLabel}
     >
-      {t(ui.switchLanguage)}
+      {ui.switchLanguage}
     </button>
   );
 
@@ -65,19 +63,19 @@ const SiteHeader = () => {
   return (
     <header className={classes.join(' ')}>
       <a className="skip-link" href="#main">
-        {t(ui.skipToContent)}
+        {ui.skipToContent}
       </a>
       <div className="site-header__bar">
-        <Link to="/" className="site-header__wordmark" aria-label={t(ui.homeLink)}>
+        <Link to="/" className="site-header__wordmark" aria-label={ui.homeLink}>
           <img src="/images/vavdarum.webp" alt="" width="2835" height="687" className="wordmark wordmark--dark" />
           <img src="/images/vavdarum-white.webp" alt="" width="2835" height="687" className="wordmark wordmark--light" />
         </Link>
 
-        <nav className="site-header__nav" aria-label={t(ui.mainNav)}>
+        <nav className="site-header__nav" aria-label={ui.mainNav}>
           <ul>
             {LINKS.map((link) => (
               <li key={link.to}>
-                <NavLink to={link.to}>{t(link.label)}</NavLink>
+                <NavLink to={link.to}>{ui.nav[link.label]}</NavLink>
               </li>
             ))}
             <li>{languageButton}</li>
@@ -92,21 +90,21 @@ const SiteHeader = () => {
           aria-controls="site-menu"
           onClick={() => setMenuOpen((open) => !open)}
         >
-          {menuOpen ? t(ui.close) : t(ui.menu)}
+          {menuOpen ? ui.close : ui.menu}
         </button>
       </div>
 
       <div id="site-menu" className="site-menu" ref={menuPanel} hidden={!menuOpen}>
-        <nav aria-label={t(ui.mainNav)}>
+        <nav aria-label={ui.mainNav}>
           <ul>
             <li>
               <NavLink to="/" end>
-                {t(nav.home)}
+                {ui.nav.home}
               </NavLink>
             </li>
             {LINKS.map((link) => (
               <li key={link.to}>
-                <NavLink to={link.to}>{t(link.label)}</NavLink>
+                <NavLink to={link.to}>{ui.nav[link.label]}</NavLink>
               </li>
             ))}
           </ul>

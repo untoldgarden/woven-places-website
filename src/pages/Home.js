@@ -1,15 +1,12 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useT } from '../contexts/LanguageContext';
+import { useContent } from '../contexts/LanguageContext';
 import { HeaderOverlayContext } from '../components/SiteHeader';
 import BackgroundVideo, { autoplayAllowed, VIDEO_ID } from '../components/BackgroundVideo';
 import Markdown from '../components/Markdown';
-import AppBadges from '../components/AppBadges';
 import WorkCaption from '../components/WorkCaption';
 import usePageTitle from '../components/usePageTitle';
-import { listTitle, shuffledArtworks } from '../data/artworks';
-import data from '../data/home.json';
-import ui from '../data/ui.json';
+import { shuffledArtworks, workTexts } from '../data/artworks';
 import './Home.css';
 
 const FILMS = [
@@ -18,7 +15,8 @@ const FILMS = [
 ];
 
 const Home = () => {
-  const t = useT();
+  const c = useContent();
+  const { home, ui } = c;
   usePageTitle('');
   const { setOverlay } = useContext(HeaderOverlayContext);
   const hero = useRef(null);
@@ -68,7 +66,7 @@ const Home = () => {
   };
   const videoRunning = videoEnabled && !userPaused;
 
-  const [lead, ...paragraphs] = t(data.body).split(/\n\s*\n/);
+  const [lead, ...paragraphs] = home.body.split(/\n\s*\n/);
 
   return (
     <>
@@ -82,20 +80,14 @@ const Home = () => {
         <div className="hero__scrim" />
         <div className="hero__content wrap">
           <h1 id="hero-title" className="hero__title">
-            <span className="hero__title-sans">{t(data.titleBold)}</span>{' '}
-            <span className="hero__title-italic">{t(data.titleCursive)}</span>
+            <span className="hero__title-sans">{home.title}</span>{' '}
+            <span className="hero__title-italic">{home.title_italic}</span>
           </h1>
-          <p className="hero__dates">{t(ui.dates)}</p>
+          <p className="hero__dates">{ui.dates}</p>
         </div>
-        <div className="hero__controls wrap">
-          <a className="hero__control" href="#film">
-            {t(ui.watchFilm)}
-            <span aria-hidden="true">↓</span>
-          </a>
-          <button type="button" className="hero__control" onClick={toggleVideo}>
-            {videoRunning ? t(ui.pauseVideo) : t(ui.playVideo)}
-          </button>
-        </div>
+        <button type="button" className="hero__pause" onClick={toggleVideo}>
+          {videoRunning ? ui.pauseVideo : ui.playVideo}
+        </button>
         <div className="hero__header-sentinel" ref={headerSentinel} />
       </section>
 
@@ -111,10 +103,9 @@ const Home = () => {
           </div>
           <aside className="intro__aside">
             <Link to="/vardar" className="arrow-link intro__map-link">
-              {t(data.mapLink)}
+              {home.map_link}
               <span aria-hidden="true"> →</span>
             </Link>
-            <AppBadges />
           </aside>
         </section>
       </div>
@@ -125,10 +116,10 @@ const Home = () => {
         <section className="works wrap" aria-labelledby="works-title">
           <div className="section-head">
             <h2 id="works-title" className="section-title">
-              <Markdown inline>{t(listTitle)}</Markdown>
+              <Markdown inline>{ui.artistsTitle}</Markdown>
             </h2>
             <Link to="/konstnarer" className="arrow-link">
-              {t(ui.allArtists)}
+              {ui.allArtists}
               <span aria-hidden="true"> →</span>
             </Link>
           </div>
@@ -146,17 +137,17 @@ const Home = () => {
                       decoding="async"
                     />
                   </div>
-                  <WorkCaption title={t(work.list.title)} />
+                  <WorkCaption title={workTexts(c, work).listTitle} />
                 </Link>
               </li>
             ))}
           </ul>
         </section>
 
-        <section id="film" className="films wrap" aria-labelledby="film-title">
+        <section id="videos" className="films wrap" aria-labelledby="videos-title">
           <div className="section-head">
-            <h2 id="film-title" className="section-title">
-              {t(ui.film)}
+            <h2 id="videos-title" className="section-title">
+              {ui.videos}
             </h2>
           </div>
           <div className="films__grid">
